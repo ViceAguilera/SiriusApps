@@ -1,0 +1,72 @@
+/* =========================================================================
+   AppSirius · tokens de diseño — estilo A «Noche» (aprobado 11 dic 2026)
+   Fuente: maqueta/tokens.md (§1 comunes, §3 A · Noche, §3.1 componentes).
+   Este archivo es CSS plano, sin Tailwind: es la fuente única de tokens y
+   se puede copiar tal cual a otras apps (p. ej. IO). Tailwind los mapea en
+   src/styles/global.css.
+   ========================================================================= */
+:root {
+  color-scheme: dark;
+
+  /* Espaciado (base 4 px; coincide con la escala por defecto de Tailwind: 1 = 4px) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --container: 1120px;
+
+  /* Movimiento (respetar prefers-reduced-motion al usarlos) */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --dur-press: 120ms; --dur-hover: 180ms; --dur-caption: 160ms;
+  --dur-amb: 700ms; --dur-drawer: 320ms;
+
+  /* Capas */
+  --z-amb: 0; --z-main: 10; --z-header: 20; --z-scrim: 50; --z-drawer: 60; --z-toast: 70;
+
+  /* Color · Noche */
+  --bg: #07090f;
+  --bg-deep: #0c1020; /* base del relleno de los íconos de app */
+  --surface: rgba(255, 255, 255, .045);
+  --surface-hover: rgba(255, 255, 255, .08);
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .18);
+  --text: #e9edf5;
+  --text-muted: #9aa3b5;
+  --text-faint: #5d6578;
+
+  /* Acentos por app */
+  --c-base: #cfe0ff;
+  --c-conta: #3ddc97;
+  --c-ejer: #ff8a4c;
+  --c-port: #9aa8ff;
+  --c-tools: #a7a08f;
+
+  /* Clientes (--cc) */
+  --cc-cult: #d9b26a;
+  --cc-jei: #f29bbd;
+
+  /* Tipografía */
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-brand: clamp(26px, 2.6vw, 34px);
+  --fs-title: clamp(28px, 4.2vw, 48px);
+  --fs-app: 19px;      /* nombre de app, «Ícono» (17px en móvil) */
+  --fs-app-sm: 17px;
+  --fs-app-desc: 13px;
+
+  /* Radios */
+  --r-card: 16px;
+  --r-ui: 10px;
+  --r-icon: 10px;
+  --r-app: 30px;       /* botón «Ícono» 112px */
+  --r-app-sm: 22px;    /* botón «Ícono» 84px en móvil */
+  --r-menu: 18px;      /* menú de Clientes */
+
+  /* Tamaños del botón «Ícono» */
+  --app-size: 112px; --app-size-sm: 84px;
+  --app-glyph: 48px; --app-glyph-sm: 38px;
+
+  /* Efectos */
+  --blur-glass: 14px;
+  --blur-menu: 18px;
+  --glass-menu: rgba(12, 15, 24, .92);
+}

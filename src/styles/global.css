@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Mapea los tokens de tokens.css a utilidades de Tailwind (bg-bg, text-fg-muted, rounded-app, ease-sirius…).
+   Los nombres de Tailwind no repiten los de tokens.css para no crear variables circulares. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-faint: var(--text-faint);
+
+  --color-sirius: var(--c-base);
+  --color-conta: var(--c-conta);
+  --color-ejer: var(--c-ejer);
+  --color-port: var(--c-port);
+  --color-tools: var(--c-tools);
+  --color-cliente-cult: var(--cc-cult);
+  --color-cliente-jei: var(--cc-jei);
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+
+  --text-brand: var(--fs-brand);
+  --text-title: var(--fs-title);
+  --text-app: var(--fs-app);
+  --text-app-sm: var(--fs-app-sm);
+  --text-app-desc: var(--fs-app-desc);
+
+  --radius-card: var(--r-card);
+  --radius-ui: var(--r-ui);
+  --radius-icon: var(--r-icon);
+  --radius-app: var(--r-app);
+  --radius-app-sm: var(--r-app-sm);
+  --radius-menu: var(--r-menu);
+
+  --ease-sirius: var(--ease-out);
+  --ease-sheet: var(--ease-drawer);
+
+  --container-shell: var(--container);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+  }
+}

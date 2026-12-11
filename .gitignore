@@ -1,0 +1,26 @@
+# build
+dist/
+.astro/
+
+# dependencias
+node_modules/
+
+# logs y entorno
+npm-debug.log*
+.env
+.env.*
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# Claude: solo lo personal
+.claude/settings.local.json
+.claude/worktrees/
+
+# capturas de Playwright MCP
+.playwright-mcp/
+
+# capturas de prueba de la maqueta: solo se versionan las finales
+maqueta/capturas/*
+!maqueta/capturas/v3-final-*.png

@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "nexus@nexus-one": false,
+    "sirius-code@personal": true
+  }
+}

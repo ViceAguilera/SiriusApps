@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout>
+  <div class="mx-auto flex min-h-dvh max-w-shell flex-col px-4 pt-[max(--spacing(12),env(safe-area-inset-top))] pb-[max(--spacing(8),env(safe-area-inset-bottom))] md:px-8 md:pt-12">
+    <header>
+      <a href="/" class="inline-flex items-center gap-[.3em] text-brand leading-none font-semibold tracking-[-.035em]" aria-label="sirius apps, inicio">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="mr-[.08em] size-[.9em] text-sirius drop-shadow-[0_0_10px_color-mix(in_oklab,var(--c-base)_60%,transparent)]">
+          <path d="M12 1.5l1.7 8.8 8.8 1.7-8.8 1.7L12 22.5l-1.7-8.8L1.5 12l8.8-1.7z" />
+        </svg>
+        <span>sirius</span><span class="font-normal text-fg-muted">apps</span>
+      </a>
+    </header>
+
+    <main class="flex flex-1 flex-col justify-center py-12">
+      <h1 class="text-title leading-[1.05] font-medium tracking-[-.03em] text-balance">Tus apps, en un solo lugar.</h1>
+      <p class="mt-4 max-w-[44ch] text-fg-muted">
+        El lanzador está en construcción. Pronto: Contabilidad, Ejercicio, Portfolio y Tools.
+      </p>
+      <ul class="mt-8 flex gap-3" aria-hidden="true">
+        <li class="size-3 rounded-full bg-conta" title="Contabilidad"></li>
+        <li class="size-3 rounded-full bg-ejer" title="Ejercicio"></li>
+        <li class="size-3 rounded-full bg-port" title="Portfolio"></li>
+        <li class="size-3 rounded-full bg-tools" title="Tools"></li>
+      </ul>
+    </main>
+
+    <footer class="font-mono text-xs text-fg-faint">apps.iamsirius.cl</footer>
+  </div>
+</Layout>

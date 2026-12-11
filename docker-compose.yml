@@ -1,0 +1,9 @@
+# AppSirius en el VPS: el nginx del host hace de proxy hacia 127.0.0.1:9004 (ver deploy/README.md).
+services:
+  web:
+    build: .
+    image: appsirius:latest
+    container_name: appsirius
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9004:80"

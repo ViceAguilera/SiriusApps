@@ -1,0 +1,10 @@
+.git
+.claude
+node_modules
+dist
+.astro
+maqueta
+.playwright-mcp
+deploy/README.md
+Dockerfile
+docker-compose.yml

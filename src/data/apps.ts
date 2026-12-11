@@ -1,0 +1,77 @@
+/* Apps del lanzador. Fuente única: la cuadrícula, los ambientes y los textos del título salen de aquí.
+   - `estado`: 'disponible' abre la app; 'proximamente' la muestra apagada (borde punteado) pero deja
+     previsualizar su ambiente. El interruptor de Tools (T4) solo tiene que cambiar este campo.
+   - `urlConfirmada`: false = dominio de la maqueta aún sin confirmar como URL de producción. */
+
+export type AmbienteId = 'base' | 'conta' | 'ejer' | 'port' | 'tools';
+export type EstadoApp = 'disponible' | 'proximamente';
+
+export interface App {
+  id: Exclude<AmbienteId, 'base'>;
+  nombre: string;
+  descripcion: string;
+  url: string;
+  urlConfirmada: boolean;
+  estado: EstadoApp;
+  /** Título del hero mientras la app está activa; `{app}` se reemplaza por el nombre resaltado. */
+  titulo: string;
+  subtitulo: string;
+  /** Contenido SVG (viewBox 0 0 24 24, trazo con currentColor). */
+  glifo: string;
+}
+
+export const COPY_BASE = { titulo: 'Tus apps, {app}.', resalte: 'a un toque', subtitulo: 'pasa el mouse o toca una app' };
+
+export const APPS: App[] = [
+  {
+    id: 'conta',
+    nombre: 'Contabilidad',
+    descripcion: 'Ingresos, gastos y presupuesto del mes.',
+    // Responde tras Cloudflare Access (11 dic 2026), pero falta confirmar que sea la URL definitiva.
+    url: 'https://contabilidad.iamsirius.cl',
+    urlConfirmada: false,
+    estado: 'disponible',
+    titulo: '{app}: cuánto entra, cuánto sale.',
+    subtitulo: 'ambiente · dinero y finanzas',
+    glifo: '<path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 7" stroke-linejoin="round"/>',
+  },
+  {
+    id: 'ejer',
+    nombre: 'Ejercicio',
+    descripcion: 'Cuaderno de entrenamiento: barra, paralelas y trote.',
+    url: 'https://ejercicio.iamsirius.cl',
+    urlConfirmada: true,
+    estado: 'disponible',
+    titulo: '{app}: pesas, barra y kilómetros.',
+    subtitulo: 'ambiente · pesas y trote',
+    glifo: '<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+  },
+  {
+    id: 'port',
+    nombre: 'Portfolio',
+    descripcion: 'Proyectos y trabajos publicados.',
+    // Dominio de la maqueta; el 11 dic 2026 respondía 502. Por confirmar.
+    url: 'https://iamsirius.cl',
+    urlConfirmada: false,
+    estado: 'disponible',
+    titulo: '{app}: lo que he construido.',
+    subtitulo: 'ambiente · plano y mesa de trabajo',
+    glifo: '<rect x="3" y="4" width="18" height="16" rx="2" stroke-linejoin="round"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/>',
+  },
+  {
+    id: 'tools',
+    nombre: 'Tools',
+    descripcion: 'Utilidades sueltas. En pausa.',
+    url: '', // sin URL hasta que exista (T4)
+    urlConfirmada: false,
+    estado: 'proximamente',
+    titulo: '{app} está en pausa.',
+    subtitulo: 'ambiente · taller apagado · próximamente',
+    glifo: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/>',
+  },
+];
+
+/** Escapa texto y arma el HTML del título con el nombre resaltado en <em>. */
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+export const tituloHtml = (plantilla: string, resalte: string) =>
+  esc(plantilla).replace('{app}', `<em>${esc(resalte)}</em>`);

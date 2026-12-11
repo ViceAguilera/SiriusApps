@@ -1,0 +1,33 @@
+---
+/* Cuadrícula de apps, botones «Ícono» (maqueta/index.html, «BOTONES DE APP · Ícono»).
+   Cada app lleva en data-* el texto del hero de su ambiente; src/scripts/lanzador.ts lo usa. */
+import { APPS, tituloHtml } from '../data/apps';
+---
+<ul class="grid" id="grid" aria-label="Apps">
+  {APPS.map((app) => {
+    const titulo = tituloHtml(app.titulo, app.nombre);
+    const icono = (
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={app.glifo} /></span>
+    );
+    const texto = (
+      <span><h2 class="name">{app.nombre}</h2><p class="desc">{app.descripcion}</p></span>
+    );
+    return (
+      <li>
+        {app.estado === 'disponible' ? (
+          <a class="app" data-app={app.id} href={app.url} data-titulo={titulo} data-subtitulo={app.subtitulo}>
+            {icono}
+            {texto}
+            <span class="meta"><span class="cta">Toca de nuevo para abrir →</span></span>
+          </a>
+        ) : (
+          <div class="app is-off" data-app={app.id} data-titulo={titulo} data-subtitulo={app.subtitulo} role="group" aria-label={`${app.nombre}, próximamente`} aria-disabled="true">
+            {icono}
+            {texto}
+            <span class="meta"><span class="soon">próximamente</span><span class="switch" title="Apagada" aria-hidden="true"></span></span>
+          </div>
+        )}
+      </li>
+    );
+  })}
+</ul>

@@ -1,6 +1,8 @@
 /* Apps del lanzador. Fuente única: la cuadrícula, los ambientes y los textos del título salen de aquí.
-   - `estado`: 'disponible' abre la app; 'proximamente' la muestra apagada (borde punteado) pero deja
-     previsualizar su ambiente. El interruptor de Tools (T4) solo tiene que cambiar este campo.
+   - `estado` es el INTERRUPTOR de cada app (genérico: Tools, Uñas Jei o la que venga).
+     'disponible' = enlace normal a `url`. 'proximamente' = tarjeta apagada (borde punteado, «próximamente»):
+     no navega (no es enlace, aria-disabled) pero sigue enfocable y deja previsualizar su ambiente; el hero
+     usa COPY_PROXIMAMENTE. Para encender una app: cambiar a 'disponible' y volver a hacer build.
    - `urlConfirmada`: false = dominio de la maqueta aún sin confirmar como URL de producción. */
 
 export type AmbienteId = 'base' | 'conta' | 'ejer' | 'port' | 'tools';

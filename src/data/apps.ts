@@ -21,6 +21,8 @@ export interface App {
 }
 
 export const COPY_BASE = { titulo: 'Tus apps, {app}.', resalte: 'a un toque', subtitulo: 'pasa el mouse o toca una app' };
+/** Hero de una app en 'proximamente': reemplaza su `titulo` y se agrega al final de su `subtitulo`. */
+export const COPY_PROXIMAMENTE = { titulo: '{app} llega pronto.', sufijo: ' · próximamente' };
 
 export const APPS: App[] = [
   {
@@ -59,12 +61,12 @@ export const APPS: App[] = [
   {
     id: 'tools',
     nombre: 'Tools',
-    descripcion: 'Utilidades sueltas. En pausa.',
-    url: 'https://tools.iamsirius.cl', // en pausa (502); se enciende en T4
+    descripcion: 'Utilidades sueltas.',
+    url: 'https://tools.iamsirius.cl', // en pausa (502): encender con estado 'disponible' cuando responda
     urlConfirmada: true,
     estado: 'proximamente',
-    titulo: '{app} está en pausa.',
-    subtitulo: 'ambiente · taller apagado · próximamente',
+    titulo: '{app}: utilidades a mano.',
+    subtitulo: 'ambiente · taller',
     glifo: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/>',
   },
 ];

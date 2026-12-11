@@ -27,9 +27,8 @@ export const APPS: App[] = [
     id: 'conta',
     nombre: 'Contabilidad',
     descripcion: 'Ingresos, gastos y presupuesto del mes.',
-    // Responde tras Cloudflare Access (11 dic 2026), pero falta confirmar que sea la URL definitiva.
     url: 'https://contabilidad.iamsirius.cl',
-    urlConfirmada: false,
+    urlConfirmada: true,
     estado: 'disponible',
     titulo: '{app}: cuánto entra, cuánto sale.',
     subtitulo: 'ambiente · dinero y finanzas',
@@ -50,9 +49,8 @@ export const APPS: App[] = [
     id: 'port',
     nombre: 'Portfolio',
     descripcion: 'Proyectos y trabajos publicados.',
-    // Dominio de la maqueta; el 11 dic 2026 respondía 502. Por confirmar.
-    url: 'https://iamsirius.cl',
-    urlConfirmada: false,
+    url: 'https://portfolio.iamsirius.cl',
+    urlConfirmada: true,
     estado: 'disponible',
     titulo: '{app}: lo que he construido.',
     subtitulo: 'ambiente · plano y mesa de trabajo',
@@ -62,8 +60,8 @@ export const APPS: App[] = [
     id: 'tools',
     nombre: 'Tools',
     descripcion: 'Utilidades sueltas. En pausa.',
-    url: '', // sin URL hasta que exista (T4)
-    urlConfirmada: false,
+    url: 'https://tools.iamsirius.cl', // en pausa (502); se enciende en T4
+    urlConfirmada: true,
     estado: 'proximamente',
     titulo: '{app} está en pausa.',
     subtitulo: 'ambiente · taller apagado · próximamente',

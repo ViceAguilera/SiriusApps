@@ -73,6 +73,44 @@ export const APPS: App[] = [
   },
 ];
 
+/** Sitios hechos para clientes: van en la lengüeta «Clientes» (src/components/Clientes.astro), no en la cuadrícula.
+    Mismo interruptor `estado` que las apps: 'proximamente' = fila apagada, sin enlace, enfocable y aria-disabled. */
+export interface Cliente {
+  id: string;
+  nombre: string;
+  rubro: string;
+  url: string;
+  urlConfirmada: boolean;
+  estado: EstadoApp;
+  /** Iniciales del distintivo. */
+  mono: string;
+  /** Color de marca (token de tokens.css). */
+  color: string;
+}
+
+export const CLIENTES: Cliente[] = [
+  {
+    id: 'cult',
+    nombre: 'Cult Collection Cut',
+    rubro: 'Barbería',
+    url: 'https://cultcollectioncut.cl',
+    urlConfirmada: true,
+    estado: 'disponible',
+    mono: 'CC',
+    color: 'var(--cc-cult)',
+  },
+  {
+    id: 'jei',
+    nombre: 'Uñas Jei', // nombre provisorio: falta el nombre del salón y su dominio
+    rubro: 'Manicura',
+    url: '',
+    urlConfirmada: false,
+    estado: 'proximamente',
+    mono: 'UJ',
+    color: 'var(--cc-jei)',
+  },
+];
+
 /** Escapa texto y arma el HTML del título con el nombre resaltado en <em>. */
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 export const tituloHtml = (plantilla: string, resalte: string) =>

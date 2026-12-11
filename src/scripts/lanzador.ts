@@ -91,3 +91,32 @@ if (grid && caption && sub) {
     setAmb('base');
   });
 }
+
+/* Lengüeta «Clientes» (src/components/Clientes.astro): divulgación que abre/cierra con clic, Enter o Espacio.
+   Esc la cierra y devuelve el foco a la lengüeta; un clic fuera o sacar el foco del bloque también la cierra. */
+const cli = document.getElementById('clientes');
+const tabCli = document.getElementById('tab-clientes');
+const menuCli = document.getElementById('menu-clientes');
+
+if (cli && tabCli && menuCli) {
+  const isOpen = () => tabCli.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => {
+    tabCli.setAttribute('aria-expanded', String(open));
+    menuCli.classList.toggle('open', open);
+    menuCli.inert = !open;
+  };
+
+  tabCli.addEventListener('click', () => setOpen(!isOpen()));
+  cli.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    tabCli.focus();
+  });
+  cli.addEventListener('focusout', (e) => {
+    if (isOpen() && e.relatedTarget && !cli.contains(e.relatedTarget as Node)) setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !cli.contains(e.target as Node)) setOpen(false);
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted) setOpen(false); });
+}

@@ -1,0 +1,43 @@
+---
+/* Lengüeta «Clientes» + menú (maqueta/index.html, «CLIENTES · Lengüeta + menú»).
+   Divulgación, no diálogo: el botón abre/cierra el panel (aria-expanded) y el panel va justo después en el DOM,
+   así Tab entra en él. Esc o un clic fuera lo cierran (src/scripts/lanzador.ts).
+   Las filas salen de CLIENTES (src/data/apps.ts) con el mismo interruptor `estado` de las apps. */
+import { CLIENTES } from '../data/apps';
+---
+<div class="clientes" id="clientes">
+  <button class="tab-cli" id="tab-clientes" type="button" aria-expanded="false" aria-controls="menu-clientes">
+    <span class="dots" aria-hidden="true">
+      {CLIENTES.map((c) => <i class={c.estado === 'proximamente' ? 'off' : undefined} style={`--cc:${c.color}`} />)}
+    </span>
+    Clientes
+  </button>
+
+  <div class="menu-cli" id="menu-clientes" role="region" aria-labelledby="menu-clientes-t" inert>
+    <h2 id="menu-clientes-t">Clientes</h2>
+    <ul class="clients">
+      {CLIENTES.map((c) => {
+        const off = c.estado === 'proximamente';
+        const thumb = <span class="thumb" aria-hidden="true"><span class="mono">{c.mono}</span></span>;
+        return (
+          <li>
+            {!off ? (
+              <a class="client" href={c.url} target="_blank" rel="noopener" style={`--cc:${c.color}`}>
+                {thumb}
+                <span class="info"><b>{c.nombre}</b><span>{c.rubro} · sitio del cliente</span></span>
+                <span class="go" aria-hidden="true">↗</span>
+                <span class="sr-only">(abre en pestaña nueva)</span>
+              </a>
+            ) : (
+              <div class="client is-off" style={`--cc:${c.color}`} tabindex="0" role="group" aria-label={`${c.nombre}, próximamente`} aria-disabled="true">
+                {thumb}
+                <span class="info"><b>{c.nombre}</b><span>{c.rubro} · próximamente</span></span>
+                <span class="switch" title="Apagada" aria-hidden="true"></span>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>

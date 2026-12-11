@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Ambiente from '../components/Ambiente.astro';
 import CuadriculaApps from '../components/CuadriculaApps.astro';
+import Clientes from '../components/Clientes.astro';
 import { COPY_BASE, tituloHtml } from '../data/apps';
 import '../styles/lanzador.css';
 ---
@@ -16,7 +17,7 @@ import '../styles/lanzador.css';
         </svg>
         <span>sirius</span><span class="font-normal text-fg-muted">apps</span>
       </a>
-      <!-- T5: aquí entra la lengüeta de Clientes -->
+      <Clientes />
     </header>
 
     <main>

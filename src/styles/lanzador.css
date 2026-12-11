@@ -132,6 +132,61 @@ body { font-size: 15px; line-height: 1.5; overflow-x: hidden; }
 .switch { flex: none; width: 28px; height: 16px; border-radius: 999px; border: 1px solid var(--line-strong); position: relative; }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-faint); }
 
+/* ---------- Clientes · lengüeta + menú (maqueta, «CLIENTES · Lengüeta + menú») ----------
+   La lengüeta vive en el borde derecho y abre un menú compacto a su lado, sin oscurecer la página. */
+.tab-cli {
+  position: fixed; z-index: var(--z-header); right: 0; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 12px; writing-mode: vertical-rl;
+  padding: 18px 11px; cursor: pointer; color: var(--text); font: inherit; font-size: 14px; letter-spacing: .02em;
+  background: rgba(14, 18, 30, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong); border-right: 0; border-radius: 14px 0 0 14px;
+  -webkit-tap-highlight-color: transparent;
+  transition: padding var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+}
+.tab-cli:hover, .tab-cli[aria-expanded="true"] { padding-right: 16px; background: rgba(22, 28, 44, .88); }
+.tab-cli[aria-expanded="true"] { border-color: color-mix(in oklab, var(--cc-cult) 40%, var(--line-strong)); }
+.tab-cli .dots { display: flex; gap: 5px; } /* en vertical-rl, row apila hacia abajo */
+.tab-cli .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--cc); box-shadow: 0 0 8px var(--cc); }
+.tab-cli .dots i.off { background: transparent; border: 1px solid var(--text-faint); box-shadow: none; }
+
+/* centrado en vertical junto a la lengüeta, sin transform de posición (así «movimiento reducido» no lo descoloca) */
+.menu-cli {
+  position: fixed; z-index: var(--z-drawer); top: 0; bottom: 0; right: 60px; margin: auto 0;
+  width: 320px; height: fit-content; max-height: calc(100dvh - 32px); overflow-y: auto;
+  color: var(--text); border: 1px solid var(--line-strong); border-radius: 18px;
+  background: rgba(12, 15, 24, .92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .6);
+  opacity: 0; visibility: hidden; transform: translateX(8px) scale(.97); transform-origin: right center;
+  transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out), visibility 0s linear 200ms;
+}
+.menu-cli.open { opacity: 1; visibility: visible; transform: none; transition: transform 200ms var(--ease-out), opacity 160ms var(--ease-out), visibility 0s; }
+.menu-cli h2 { margin: 0; padding: 12px 16px 4px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.clients { list-style: none; margin: 0; padding: 4px 8px 8px; display: flex; flex-direction: column; gap: 2px; }
+.client {
+  --focus: var(--cc);
+  display: flex; align-items: center; gap: var(--s-3); padding: 10px; border-radius: 12px;
+  text-decoration: none; color: inherit; border: 1px solid transparent;
+  transition: background-color var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+a.client:hover { background: var(--surface-hover); }
+a.client:active { transform: scale(.985); }
+.client .thumb {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+  background: radial-gradient(120% 120% at 30% 15%, color-mix(in oklab, var(--cc) 42%, transparent), color-mix(in oklab, var(--cc) 6%, transparent));
+  border: 1px solid color-mix(in oklab, var(--cc) 32%, transparent);
+}
+.client .mono { font-family: var(--font-code); font-size: 13px; font-weight: 500; letter-spacing: .04em; color: color-mix(in oklab, var(--cc) 75%, #fff); }
+.client .info { flex: 1; min-width: 0; }
+.client b { display: block; font-weight: 500; font-size: 14.5px; }
+.client .info span { display: block; font-size: 12.5px; color: var(--text-muted); }
+.client .go { flex: none; margin-left: auto; color: var(--text-faint); font-size: 16px; transition: transform var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out); }
+a.client:hover .go, a.client:focus-visible .go { color: var(--cc); transform: translate(2px, -2px); }
+/* apagado («próximamente», mismo interruptor `estado`) */
+.client.is-off { cursor: default; }
+.client.is-off .thumb { filter: grayscale(1); opacity: .45; }
+.client.is-off b { color: var(--text-faint); }
+.client .switch { margin-left: auto; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
@@ -143,6 +198,13 @@ body { font-size: 15px; line-height: 1.5; overflow-x: hidden; }
   .icon svg { width: var(--app-glyph-sm); height: var(--app-glyph-sm); }
   .name { font-size: var(--fs-app-sm); }
   .desc { font-size: 12.5px; }
+  /* en móvil la lengüeta sube a la altura de la marca y el menú cae bajo ella */
+  .tab-cli { top: max(18px, env(safe-area-inset-top)); transform: none; writing-mode: horizontal-tb; padding: 10px 12px 10px 14px; }
+  .tab-cli:hover, .tab-cli[aria-expanded="true"] { padding-right: 12px; }
+  .menu-cli {
+    top: calc(max(18px, env(safe-area-inset-top)) + 50px); bottom: auto; margin: 0; left: var(--s-2); right: var(--s-2);
+    width: auto; max-height: calc(100dvh - 90px); transform-origin: top right; transform: translateY(-6px) scale(.97);
+  }
 }
 
 /* ---------- Movimiento reducido: el ambiente cambia igual, sin desplazamientos ---------- */
@@ -153,4 +215,5 @@ body { font-size: 15px; line-height: 1.5; overflow-x: hidden; }
   .caption.swap { transform: none; }
   .app, .app .icon { transform: none !important; }
   .app .icon { transition-property: box-shadow; }
+  .menu-cli, .menu-cli.open, .client, .client .go { transform: none !important; }
 }
